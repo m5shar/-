@@ -1,0 +1,553 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Комната с друзьями</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: Arial, sans-serif;
+        }
+        
+        body {
+            background: #f0f2f5;
+        }
+        
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 20px;
+        }
+        
+        .header {
+            background: white;
+            border-radius: 10px;
+            padding: 20px;
+            margin-bottom: 20px;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        
+        .header h1 {
+            color: #333;
+            font-size: 20px;
+        }
+        
+        .user-info {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+        }
+        
+        #username-display {
+            font-weight: bold;
+            color: #6a11cb;
+        }
+        
+        #leave-btn {
+            background: #ff4757;
+            color: white;
+            border: none;
+            padding: 8px 15px;
+            border-radius: 5px;
+            cursor: pointer;
+        }
+        
+        .main-content {
+            display: flex;
+            gap: 20px;
+            flex-wrap: wrap;
+        }
+        
+        .video-section {
+            flex: 2;
+            min-width: 300px;
+            background: white;
+            border-radius: 10px;
+            padding: 20px;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+        }
+        
+        .chat-section {
+            flex: 1;
+            min-width: 300px;
+            background: white;
+            border-radius: 10px;
+            padding: 20px;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+            display: flex;
+            flex-direction: column;
+        }
+        
+        .screen-container {
+            margin-bottom: 20px;
+        }
+        
+        .screen-container h2 {
+            color: #333;
+            margin-bottom: 15px;
+            font-size: 18px;
+        }
+        
+        #local-screen {
+            width: 100%;
+            max-height: 400px;
+            background: #000;
+            border-radius: 5px;
+            margin-bottom: 10px;
+        }
+        
+        .screen-controls {
+            display: flex;
+            gap: 10px;
+            flex-wrap: wrap;
+        }
+        
+        .btn {
+            padding: 10px 20px;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+            font-weight: bold;
+        }
+        
+        .btn-primary {
+            background: #6a11cb;
+            color: white;
+        }
+        
+        .btn-secondary {
+            background: #2575fc;
+            color: white;
+        }
+        
+        .btn-danger {
+            background: #ff4757;
+            color: white;
+        }
+        
+        .users-online {
+            margin-top: 20px;
+        }
+        
+        .users-online h3 {
+            color: #333;
+            margin-bottom: 10px;
+        }
+        
+        #online-count {
+            font-weight: bold;
+            color: #6a11cb;
+        }
+        
+        #users-list {
+            list-style: none;
+            margin-top: 10px;
+        }
+        
+        #users-list li {
+            padding: 5px;
+            background: #f8f9fa;
+            margin-bottom: 5px;
+            border-radius: 3px;
+            display: flex;
+            align-items: center;
+        }
+        
+        .user-dot {
+            width: 8px;
+            height: 8px;
+            background: #4cd137;
+            border-radius: 50%;
+            margin-right: 10px;
+        }
+        
+        .chat-messages {
+            flex-grow: 1;
+            overflow-y: auto;
+            max-height: 400px;
+            padding: 15px;
+            background: #f8f9fa;
+            border-radius: 5px;
+            margin-bottom: 15px;
+        }
+        
+        .message {
+            margin-bottom: 10px;
+            padding: 8px 12px;
+            border-radius: 5px;
+            background: white;
+            box-shadow: 0 1px 3px rgba(0,0,0,0.1);
+        }
+        
+        .message.system {
+            background: #fff8e1;
+            font-style: italic;
+            font-size: 14px;
+        }
+        
+        .message .sender {
+            font-weight: bold;
+            color: #6a11cb;
+            margin-right: 5px;
+        }
+        
+        .message .time {
+            color: #888;
+            font-size: 12px;
+            margin-right: 10px;
+        }
+        
+        .chat-input {
+            display: flex;
+            gap: 10px;
+        }
+        
+        #message-input {
+            flex-grow: 1;
+            padding: 12px;
+            border: 1px solid #ddd;
+            border-radius: 5px;
+        }
+        
+        #send-btn {
+            padding: 12px 20px;
+            background: #6a11cb;
+            color: white;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+        }
+        
+        .invite-section {
+            margin-top: 20px;
+            padding: 15px;
+            background: #f8f9fa;
+            border-radius: 5px;
+        }
+        
+        .invite-section p {
+            margin-bottom: 10px;
+            color: #666;
+        }
+        
+        .invite-link {
+            display: flex;
+            gap: 10px;
+        }
+        
+        #invite-url {
+            flex-grow: 1;
+            padding: 8px;
+            border: 1px solid #ddd;
+            border-radius: 3px;
+            background: white;
+        }
+        
+        #copy-btn {
+            padding: 8px 15px;
+            background: #2575fc;
+            color: white;
+            border: none;
+            border-radius: 3px;
+            cursor: pointer;
+        }
+        
+        @media (max-width: 768px) {
+            .main-content {
+                flex-direction: column;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <h1>👥 Комната для друзей</h1>
+            <div class="user-info">
+                <span>Вы: <span id="username-display">Гость</span></span>
+                <button id="leave-btn">Выйти</button>
+            </div>
+        </div>
+        
+        <div class="main-content">
+            <div class="video-section">
+                <div class="screen-container">
+                    <h2>📺 Ваш экран</h2>
+                    <video id="local-screen" autoplay muted></video>
+                    <div class="screen-controls">
+                        <button id="share-screen-btn" class="btn btn-primary">Показать экран</button>
+                        <button id="stop-screen-btn" class="btn btn-danger" disabled>Остановить</button>
+                        <button id="toggle-audio-btn" class="btn btn-secondary">Вкл/Выкл микрофон</button>
+                    </div>
+                </div>
+                
+                <div class="users-online">
+                    <h3>👨‍💻 Друзей онлайн: <span id="online-count">0</span></h3>
+                    <ul id="users-list">
+                        <!-- Список пользователей будет здесь -->
+                    </ul>
+                </div>
+            </div>
+            
+            <div class="chat-section">
+                <h2>💬 Чат</h2>
+                <div class="chat-messages" id="chat-messages">
+                    <div class="message system">
+                        <span class="time" id="current-time"></span>
+                        <span class="text">Добро пожаловать в чат!</span>
+                    </div>
+                </div>
+                
+                <div class="chat-input">
+                    <input type="text" id="message-input" placeholder="Напишите сообщение...">
+                    <button id="send-btn">Отправить</button>
+                </div>
+                
+                <div class="invite-section">
+                    <p>🔗 Пригласите друзей:</p>
+                    <div class="invite-link">
+                        <input type="text" id="invite-url" readonly>
+                        <button id="copy-btn">Копировать</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // Получаем имя пользователя
+        const username = localStorage.getItem('username') || 'Гость' + Math.floor(Math.random() * 1000);
+        document.getElementById('username-display').textContent = username;
+        
+        // Обновляем время
+        function updateTime() {
+            const now = new Date();
+            const timeString = now.toLocaleTimeString([], {hour: '2-digit', minute:'2-digit'});
+            document.getElementById('current-time').textContent = '[' + timeString + ']';
+        }
+        setInterval(updateTime, 60000);
+        updateTime();
+        
+        // WebSocket соединение
+        let ws;
+        let localStream = null;
+        
+        function connectWebSocket() {
+            const protocol = window.location.protocol === 'https:' ? 'wss:' : 'ws:';
+            const wsUrl = `${protocol}//${window.location.host}`;
+            ws = new WebSocket(wsUrl);
+            
+            ws.onopen = () => {
+                console.log('Connected to server');
+                ws.send(JSON.stringify({
+                    type: 'join',
+                    username: username
+                }));
+                addSystemMessage('✅ Подключено к серверу');
+            };
+            
+            ws.onmessage = (event) => {
+                try {
+                    const data = JSON.parse(event.data);
+                    handleServerMessage(data);
+                } catch (err) {
+                    console.error('Error parsing message:', err);
+                }
+            };
+            
+            ws.onclose = () => {
+                addSystemMessage('❌ Соединение потеряно. Переподключение...');
+                setTimeout(connectWebSocket, 3000);
+            };
+            
+            ws.onerror = (error) => {
+                console.error('WebSocket error:', error);
+            };
+        }
+        
+        function handleServerMessage(data) {
+            switch (data.type) {
+                case 'users':
+                    updateUsersList(data.users);
+                    break;
+                    
+                case 'chat':
+                    addChatMessage(data.username, data.message);
+                    break;
+                    
+                case 'webrtc-signal':
+                    // Здесь можно добавить WebRTC для видео
+                    break;
+            }
+        }
+        
+        function updateUsersList(users) {
+            const onlineCount = users.length;
+            document.getElementById('online-count').textContent = onlineCount;
+            
+            const usersList = document.getElementById('users-list');
+            usersList.innerHTML = '';
+            
+            users.forEach(user => {
+                const li = document.createElement('li');
+                li.innerHTML = `
+                    <span class="user-dot"></span>
+                    <span>${user.username}</span>
+                `;
+                usersList.appendChild(li);
+            });
+        }
+        
+        function addChatMessage(sender, message) {
+            const messagesDiv = document.getElementById('chat-messages');
+            const messageDiv = document.createElement('div');
+            messageDiv.className = 'message';
+            
+            const now = new Date();
+            const timeString = now.toLocaleTimeString([], {hour: '2-digit', minute:'2-digit'});
+            
+            messageDiv.innerHTML = `
+                <span class="time">[${timeString}]</span>
+                <span class="sender">${sender}:</span>
+                <span class="text">${escapeHtml(message)}</span>
+            `;
+            
+            messagesDiv.appendChild(messageDiv);
+            messagesDiv.scrollTop = messagesDiv.scrollHeight;
+        }
+        
+        function addSystemMessage(message) {
+            const messagesDiv = document.getElementById('chat-messages');
+            const messageDiv = document.createElement('div');
+            messageDiv.className = 'message system';
+            
+            const now = new Date();
+            const timeString = now.toLocaleTimeString([], {hour: '2-digit', minute:'2-digit'});
+            
+            messageDiv.innerHTML = `
+                <span class="time">[${timeString}]</span>
+                <span class="text">${escapeHtml(message)}</span>
+            `;
+            
+            messagesDiv.appendChild(messageDiv);
+            messagesDiv.scrollTop = messagesDiv.scrollHeight;
+        }
+        
+        function escapeHtml(text) {
+            const div = document.createElement('div');
+            div.textContent = text;
+            return div.innerHTML;
+        }
+        
+        // Демонстрация экрана
+        let screenStream = null;
+        
+        document.getElementById('share-screen-btn').addEventListener('click', async () => {
+            try {
+                screenStream = await navigator.mediaDevices.getDisplayMedia({
+                    video: true,
+                    audio: false
+                });
+                
+                const videoElement = document.getElementById('local-screen');
+                videoElement.srcObject = screenStream;
+                
+                document.getElementById('share-screen-btn').disabled = true;
+                document.getElementById('stop-screen-btn').disabled = false;
+                
+                screenStream.getVideoTracks()[0].onended = () => {
+                    stopScreenShare();
+                };
+                
+                addSystemMessage('🖥️ Вы начали демонстрацию экрана');
+            } catch (err) {
+                console.error('Error sharing screen:', err);
+                addSystemMessage('❌ Ошибка демонстрации экрана');
+            }
+        });
+        
+        document.getElementById('stop-screen-btn').addEventListener('click', stopScreenShare);
+        
+        function stopScreenShare() {
+            if (screenStream) {
+                screenStream.getTracks().forEach(track => track.stop());
+                screenStream = null;
+                
+                const videoElement = document.getElementById('local-screen');
+                videoElement.srcObject = null;
+                
+                document.getElementById('share-screen-btn').disabled = false;
+                document.getElementById('stop-screen-btn').disabled = true;
+                
+                addSystemMessage('🖥️ Вы остановили демонстрацию экрана');
+            }
+        }
+        
+        // Аудио
+        document.getElementById('toggle-audio-btn').addEventListener('click', async () => {
+            try {
+                if (!localStream) {
+                    localStream = await navigator.mediaDevices.getUserMedia({ audio: true });
+                    addSystemMessage('🎤 Микрофон включен');
+                } else {
+                    const audioTrack = localStream.getAudioTracks()[0];
+                    if (audioTrack) {
+                        audioTrack.enabled = !audioTrack.enabled;
+                        addSystemMessage(audioTrack.enabled ? '🎤 Микрофон включен' : '🎤 Микрофон выключен');
+                    }
+                }
+            } catch (err) {
+                console.error('Error accessing microphone:', err);
+                addSystemMessage('❌ Ошибка доступа к микрофону');
+            }
+        });
+        
+        // Чат
+        document.getElementById('send-btn').addEventListener('click', sendMessage);
+        document.getElementById('message-input').addEventListener('keypress', (e) => {
+            if (e.key === 'Enter') sendMessage();
+        });
+        
+        function sendMessage() {
+            const input = document.getElementById('message-input');
+            const message = input.value.trim();
+            
+            if (message && ws && ws.readyState === WebSocket.OPEN) {
+                ws.send(JSON.stringify({
+                    type: 'chat',
+                    message: message
+                }));
+                
+                addChatMessage(username, message);
+                input.value = '';
+            }
+        }
+        
+        // Копирование ссылки
+        document.getElementById('copy-btn').addEventListener('click', () => {
+            const urlInput = document.getElementById('invite-url');
+            urlInput.value = window.location.origin;
+            urlInput.select();
+            document.execCommand('copy');
+            addSystemMessage('✅ Ссылка скопирована в буфер обмена');
+        });
+        
+        // Выход
+        document.getElementById('leave-btn').addEventListener('click', () => {
+            if (confirm('Покинуть комнату?')) {
+                localStorage.removeItem('username');
+                window.location.href = '/';
+            }
+        });
+        
+        // Инициализация
+        connectWebSocket();
+    </script>
+</body>
+</html>
